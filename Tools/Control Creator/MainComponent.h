@@ -1,6 +1,9 @@
 #pragma once
 #include <JuceHeader.h>
-#include "DcsUi.h"
+#include "../DcsUi/DcsUi.h"
+
+using namespace dcs::ui;
+
 
 class MainComponent : public juce::Component
 {
@@ -18,7 +21,7 @@ public:
     }
 
 private:
-    DcsPanel rootPanel;
+    dcs::ui::DcsPanel rootPanel;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainComponent)
 };

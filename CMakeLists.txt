@@ -11,8 +11,9 @@ add_library(DcsUi INTERFACE)
 add_library(Dcs::Ui ALIAS DcsUi)
 
 target_include_directories(DcsUi INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Include/DcsUi>
+    $<INSTALL_INTERFACE:Include>
 )
 
 target_compile_features(DcsUi INTERFACE cxx_std_20)
@@ -24,7 +25,6 @@ if(DCS_BUILD_CONTROL_CREATOR)
         set(_DCS_JUCE_CANDIDATES
             "${CMAKE_CURRENT_SOURCE_DIR}/external/JUCE"
             "${CMAKE_CURRENT_SOURCE_DIR}/../JUCE"
-            "${CMAKE_CURRENT_SOURCE_DIR}/../../JUCE"
             "C:/JUCE"
             "$ENV{JUCE_DIR}"
         )
@@ -47,8 +47,8 @@ if(DCS_BUILD_CONTROL_CREATOR)
                 message(STATUS "DcsUi: Fetching JUCE 8+ automatically...")
                 FetchContent_Declare(
                     JUCE
-                    GIT_REPOSITORY https://github.com
-                    GIT_TAG        8.0.6
+                    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+                    GIT_TAG        master
                     GIT_SHALLOW    TRUE
                 )
                 FetchContent_MakeAvailable(JUCE)
@@ -56,7 +56,7 @@ if(DCS_BUILD_CONTROL_CREATOR)
         endif()
     endif()
 
-    # 2. Enforce JUCE 8.0.0 or newer (required for VBlankAttachment & modern Graphics APIs)
+    # 2. Enforce JUCE 8.0.0 or newer
     if(DEFINED JUCE_VERSION AND JUCE_VERSION VERSION_LESS "8.0.0")
         message(FATAL_ERROR "DcsUi requires JUCE 8.0.0 or newer, but found JUCE ${JUCE_VERSION}.")
     endif()
@@ -64,17 +64,18 @@ if(DCS_BUILD_CONTROL_CREATOR)
     juce_add_gui_app(DcsControlCreator
         PRODUCT_NAME "DCS Control Creator"
         COMPANY_NAME "Dream Castle Sound"
+        BUNDLE_ID com.dreamcastlesound.controlcreator
     )
 
+    juce_generate_juce_header(DcsControlCreator)
+
     target_sources(DcsControlCreator PRIVATE
-        tools/ControlCreator/Main.cpp
+        "${CMAKE_CURRENT_SOURCE_DIR}/Tools/Control Creator/Main.cpp"
     )
 
     target_compile_definitions(DcsControlCreator PRIVATE
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
-        JUCE_APPLICATION_NAME_STRING="$<TARGET_PROPERTY:DcsControlCreator,JUCE_PRODUCT_NAME>"
-        JUCE_APPLICATION_VERSION_STRING="$<TARGET_PROPERTY:DcsControlCreator,JUCE_VERSION>"
     )
 
     target_link_libraries(DcsControlCreator PRIVATE
