@@ -5,7 +5,7 @@ namespace dcs::ui {
 
 enum class ShapeType    { RoundedRect, Circle, GearDented };
 enum class GradientMode { Solid, LinearVertical, LinearDiagonal, Radial, ConicChrome, GlassHorizon, DropShadow };
-enum class TextureMode  { None, FineNoise, BrushedMetal, Scanlines, DotGrid };
+enum class TextureMode  { None, FineNoise, BrushedMetal, BrushedMetalVertical, Scanlines, DotGrid };
 
 struct ShapeMask {
     ShapeType type     = ShapeType::RoundedRect;

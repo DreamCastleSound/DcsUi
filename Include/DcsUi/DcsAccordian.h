@@ -84,7 +84,7 @@ public:
         {
             for (auto& slot : slots)
                 if (slot.card != nullptr)
-                    slot.card->setBufferedToImage(false);
+                    slot.card->setFreezeCacheDuringResize(true);
             isAnimating = true;
         }
     }
@@ -166,7 +166,7 @@ private:
         {
             for (auto& s : slots)
                 if (s.card != nullptr)
-                    s.card->setBufferedToImage(true);      
+                    s.card->setFreezeCacheDuringResize(false);      
         }
     }
 
@@ -177,7 +177,7 @@ private:
         if (vw <= 0 || vh <= 0)
             return;
 
-        float cursor = pad;
+        float pos = pad;
         const bool horiz = (orientation == AccordionOrientation::Horizontal);
         const int crossSize = juce::jmax(10, (horiz ? vh : vw) - static_cast<int>(pad * 2.0f));
 
@@ -189,16 +189,16 @@ private:
 
             const int mainSize = static_cast<int>(std::round(s.currentSize));
             if (horiz)
-                s.card->setBounds(static_cast<int>(std::round(cursor)), static_cast<int>(pad),
+                s.card->setBounds(static_cast<int>(std::round(pos)), static_cast<int>(pad),
                                   mainSize, crossSize);
             else
-                s.card->setBounds(static_cast<int>(pad), static_cast<int>(std::round(cursor)),
+                s.card->setBounds(static_cast<int>(pad), static_cast<int>(std::round(pos)),
                                   crossSize, mainSize);
 
-            cursor += s.currentSize + (i + 1 < slots.size() ? gap : pad);
+            pos += s.currentSize + (i + 1 < slots.size() ? gap : pad);
         }
 
-        const int totalMain = static_cast<int>(std::round(cursor));
+        const int totalMain = static_cast<int>(std::round(pos));
         if (horiz)
             contentPanel.setSize(juce::jmax(vw, totalMain), vh);
         else
